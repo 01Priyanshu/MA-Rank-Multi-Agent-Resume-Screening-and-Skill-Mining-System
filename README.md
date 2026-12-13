@@ -1,7 +1,7 @@
 # MA-Rank: Multi-Agent Resume Screening and Skill Mining System
 
 **Arizona State University**
-
+ 
 | Name | Email |
 |------|-------|
 | Disha Chaturvedi | dchatur6@asu.edu |
