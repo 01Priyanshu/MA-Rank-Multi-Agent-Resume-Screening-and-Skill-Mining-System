@@ -2,7 +2,7 @@
 
 **Arizona State University**
  
-| Name | Email |
+| Name | Email | 
 |------|-------|
 | Disha Chaturvedi | dchatur6@asu.edu |
 | Zaina Mushtaq | zmushta1@asu.edu |
