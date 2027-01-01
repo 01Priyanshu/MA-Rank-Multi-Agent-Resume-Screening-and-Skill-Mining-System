@@ -12,3 +12,4 @@ mlflow.db
 data_v2/
 artifacts/
 *.log
+.env.v2
