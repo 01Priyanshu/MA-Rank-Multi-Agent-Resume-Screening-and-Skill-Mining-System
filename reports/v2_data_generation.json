@@ -1,0 +1,26 @@
+{
+  "canonical_skills": 60,
+  "domains": 10,
+  "evidence_passages": 108143,
+  "evidence_status": {
+    "demonstrated": 86645,
+    "learning": 12773,
+    "negated": 8725
+  },
+  "job_splits": {
+    "test": 914,
+    "train": 4197,
+    "validation": 889
+  },
+  "jobs": 6000,
+  "resumes": 12000,
+  "seed": 42,
+  "sha256": {
+    "job_truth.jsonl": "bd01a3f1d96dd367bce5625f593a1032e965d6f7964995c6407114b54a12e779",
+    "jobs.jsonl": "fe0227cd1444644d3040742427812060fbf1fff4d631d159bbe0a74b22a740df",
+    "ontology.json": "5362b086c8e65916f1c5fda4e70617e95a7d359a3d26f277672dbcce43e377c0",
+    "resume_truth.jsonl": "3c4aed20fd76e30b4f55e59ba4550e26af37d25be7413921b546d85dc2044ffa",
+    "resumes.jsonl": "1f55ca35461383a3b721b18d0116a44b66a4f4342bfdd799f6fe4ec34438665f"
+  },
+  "synthetic": true
+}
