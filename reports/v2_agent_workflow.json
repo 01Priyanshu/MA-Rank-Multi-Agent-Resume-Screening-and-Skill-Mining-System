@@ -1,0 +1,157 @@
+{
+  "agent_trace": [
+    "job_analysis",
+    "retrieval",
+    "evidence_retrieval",
+    "verification",
+    "explanation"
+  ],
+  "explanations": [
+    {
+      "citations": [
+        {
+          "evidence_id": "RES-007005-E04",
+          "source_text": "Completed 56 months of practical simulation using Python."
+        },
+        {
+          "evidence_id": "RES-007005-E01",
+          "source_text": "Implemented a synthetic project using Data Warehousing over 58 months."
+        },
+        {
+          "evidence_id": "RES-007005-E06",
+          "source_text": "Maintained experimental workflows with SQL for 25 months."
+        },
+        {
+          "evidence_id": "RES-007005-E02",
+          "source_text": "Applied Kafka in simulated technical work for 39 months."
+        },
+        {
+          "evidence_id": "RES-007005-E10",
+          "source_text": "Implemented a synthetic project using Extract Transform Load over 58 months."
+        },
+        {
+          "evidence_id": "RES-007005-E08",
+          "source_text": "Maintained experimental workflows with Snowflake for 42 months."
+        }
+      ],
+      "generation_mode": "deterministic_grounded",
+      "grounded_statements": [
+        "Python: 56 months demonstrated; 24 months required. [RES-007005-E04]",
+        "Data Warehousing: 58 months demonstrated; 12 months required. [RES-007005-E01]",
+        "SQL: 25 months demonstrated; 18 months required. [RES-007005-E06]",
+        "Apache Kafka: 39 months demonstrated; 12 months required. [RES-007005-E02]",
+        "Preferred skill ETL: 58 months demonstrated. [RES-007005-E10]",
+        "Preferred skill Snowflake: 42 months demonstrated. [RES-007005-E08]"
+      ],
+      "limitations": [],
+      "rank": 1,
+      "resume_id": "RES-007005",
+      "score": 0.99358345,
+      "summary": "RES-007005 demonstrates 4 of 4 required synthetic qualifications."
+    },
+    {
+      "citations": [
+        {
+          "evidence_id": "RES-007685-E03",
+          "source_text": "Completed 25 months of practical simulation using Python."
+        },
+        {
+          "evidence_id": "RES-007685-E02",
+          "source_text": "Maintained experimental workflows with Data Warehousing for 60 months."
+        },
+        {
+          "evidence_id": "RES-007685-E09",
+          "source_text": "Completed 18 months of practical simulation using SQL."
+        },
+        {
+          "evidence_id": "RES-007685-E01",
+          "source_text": "Completed 51 months of practical simulation using Kafka."
+        },
+        {
+          "evidence_id": "RES-007685-E08",
+          "source_text": "Implemented a synthetic project using Extract Transform Load over 26 months."
+        },
+        {
+          "evidence_id": "RES-007685-E06",
+          "source_text": "Completed 4 months of practical simulation using Snowflake."
+        }
+      ],
+      "generation_mode": "deterministic_grounded",
+      "grounded_statements": [
+        "Python: 25 months demonstrated; 24 months required. [RES-007685-E03]",
+        "Data Warehousing: 60 months demonstrated; 12 months required. [RES-007685-E02]",
+        "SQL: 18 months demonstrated; 18 months required. [RES-007685-E09]",
+        "Apache Kafka: 51 months demonstrated; 12 months required. [RES-007685-E01]",
+        "Preferred skill ETL: 26 months demonstrated. [RES-007685-E08]",
+        "Preferred skill Snowflake: 4 months demonstrated. [RES-007685-E06]"
+      ],
+      "limitations": [],
+      "rank": 2,
+      "resume_id": "RES-007685",
+      "score": 0.99343091,
+      "summary": "RES-007685 demonstrates 4 of 4 required synthetic qualifications."
+    },
+    {
+      "citations": [
+        {
+          "evidence_id": "RES-005870-E08",
+          "source_text": "Applied Python in simulated technical work for 25 months."
+        },
+        {
+          "evidence_id": "RES-005870-E07",
+          "source_text": "Completed 20 months of practical simulation using Data Warehousing."
+        },
+        {
+          "evidence_id": "RES-005870-E02",
+          "source_text": "Completed 47 months of practical simulation using SQL."
+        },
+        {
+          "evidence_id": "RES-005870-E04",
+          "source_text": "Completed 24 months of practical simulation using Apache Kafka."
+        },
+        {
+          "evidence_id": "RES-005870-E01",
+          "source_text": "Completed 3 months of practical simulation using Extract Transform Load."
+        },
+        {
+          "evidence_id": "RES-005870-E05",
+          "source_text": "Applied Snowflake in simulated technical work for 6 months."
+        }
+      ],
+      "generation_mode": "deterministic_grounded",
+      "grounded_statements": [
+        "Python: 25 months demonstrated; 24 months required. [RES-005870-E08]",
+        "Data Warehousing: 20 months demonstrated; 12 months required. [RES-005870-E07]",
+        "SQL: 47 months demonstrated; 18 months required. [RES-005870-E02]",
+        "Apache Kafka: 24 months demonstrated; 12 months required. [RES-005870-E04]",
+        "Preferred skill ETL: 3 months demonstrated. [RES-005870-E01]",
+        "Preferred skill Snowflake: 6 months demonstrated. [RES-005870-E05]"
+      ],
+      "limitations": [],
+      "rank": 3,
+      "resume_id": "RES-005870",
+      "score": 0.99342197,
+      "summary": "RES-005870 demonstrates 4 of 4 required synthetic qualifications."
+    }
+  ],
+  "framework": "LangGraph",
+  "job": {
+    "job_id": "JOB-000001",
+    "preferred": [
+      "ETL",
+      "Snowflake"
+    ],
+    "required": {
+      "Apache Kafka": 12,
+      "Data Warehousing": 12,
+      "Python": 24,
+      "SQL": 18
+    },
+    "title": "Data Engineering"
+  },
+  "retrieval_mode": "cached",
+  "synthetic": true,
+  "verified_candidates": 3,
+  "verified_citations": 18,
+  "workflow_latency_ms": 167.754
+}

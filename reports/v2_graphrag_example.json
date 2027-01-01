@@ -1,0 +1,68 @@
+{
+  "agent_trace": [
+    "job_analysis",
+    "retrieval",
+    "evidence_retrieval",
+    "verification",
+    "explanation",
+    "llm_generation",
+    "llm_claim_verification"
+  ],
+  "candidates": 1,
+  "explanations": [
+    {
+      "citations": [
+        {
+          "evidence_id": "RES-007005-E04",
+          "source_text": "Completed 56 months of practical simulation using Python."
+        },
+        {
+          "evidence_id": "RES-007005-E01",
+          "source_text": "Implemented a synthetic project using Data Warehousing over 58 months."
+        },
+        {
+          "evidence_id": "RES-007005-E06",
+          "source_text": "Maintained experimental workflows with SQL for 25 months."
+        },
+        {
+          "evidence_id": "RES-007005-E02",
+          "source_text": "Applied Kafka in simulated technical work for 39 months."
+        },
+        {
+          "evidence_id": "RES-007005-E10",
+          "source_text": "Implemented a synthetic project using Extract Transform Load over 58 months."
+        },
+        {
+          "evidence_id": "RES-007005-E08",
+          "source_text": "Maintained experimental workflows with Snowflake for 42 months."
+        }
+      ],
+      "generation_mode": "llm_structured_verified",
+      "grounded_statements": [
+        "Required skill Python: 56 months demonstrated. [RES-007005-E04]",
+        "Required skill Data Warehousing: 58 months demonstrated. [RES-007005-E01]",
+        "Required skill SQL: 25 months demonstrated. [RES-007005-E06]",
+        "Required skill Apache Kafka: 39 months demonstrated. [RES-007005-E02]",
+        "Preferred skill ETL: 58 months demonstrated. [RES-007005-E10]",
+        "Preferred skill Snowflake: 42 months demonstrated. [RES-007005-E08]"
+      ],
+      "limitations": [],
+      "model": "qwen3:4b-instruct",
+      "model_claims_verified": 6,
+      "model_latency_ms": 19469.308,
+      "model_status": "verified",
+      "rank": 1,
+      "resume_id": "RES-007005",
+      "score": 0.99358345,
+      "summary": "RES-007005 demonstrates 4 of 4 required synthetic qualifications."
+    }
+  ],
+  "fallback_outputs": 0,
+  "framework": "LangGraph",
+  "job_id": "JOB-000001",
+  "model": "qwen3:4b-instruct",
+  "synthetic": true,
+  "verified_llm_outputs": 1,
+  "verified_model_claims": 6,
+  "workflow_latency_ms": 19557.339
+}
