@@ -1,0 +1,22 @@
+services:
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile.v2
+
+    image: ma-rank:v2
+    container_name: ma-rank-v2-api
+    restart: unless-stopped
+
+    depends_on:
+      neo4j:
+        condition: service_healthy
+
+    ports:
+      - "127.0.0.1:8002:8002"
+
+    environment:
+      MA_RANK_NEO4J_URI: "bolt://neo4j:7687"
+      MA_RANK_NEO4J_PASSWORD: "${MA_RANK_NEO4J_PASSWORD}"
+      MA_RANK_LLM_MODEL: "qwen3:4b-instruct"
+      MA_RANK_OLLAMA_URL: "http://host.docker.internal:11434/api/chat"

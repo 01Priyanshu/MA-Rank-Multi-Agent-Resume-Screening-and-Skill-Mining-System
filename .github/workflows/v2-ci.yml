@@ -1,0 +1,70 @@
+name: MA-Rank V2 CI
+
+on:
+  push:
+    branches: [main, feature/v2-upgrade]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    services:
+      neo4j:
+        image: neo4j:5.26-community
+        env:
+          NEO4J_AUTH: neo4j/ci-only-password
+          NEO4J_server_memory_heap_max__size: 1G
+        ports:
+          - 7688:7687
+        options: >-
+          --health-cmd "cypher-shell -u neo4j -p ci-only-password 'RETURN 1'"
+          --health-interval 10s
+          --health-timeout 10s
+          --health-retries 15
+
+    env:
+      MA_RANK_NEO4J_PASSWORD: ci-only-password
+      MA_RANK_DATA_DIR: data_v2
+      MA_RANK_LIVE_TESTS: "1"
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Configure Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements-v2.txt
+
+      - name: Install dependencies
+        run: python -m pip install -r requirements-v2.txt
+
+      - name: Lint source and tests
+        run: ruff check ma_rank_v2/ tests/
+
+      - name: Generate synthetic dataset
+        run: python -m ma_rank_v2.generate_data --resumes 12000 --jobs 6000 --seed 42
+
+      - name: Extract and evaluate skill evidence
+        run: |
+          python -m ma_rank_v2.skill_extraction
+          python -m ma_rank_v2.evaluate_extraction
+
+      - name: Initialize Neo4j graph and embeddings
+        run: |
+          python -m ma_rank_v2.graph_ingestion
+          python -m ma_rank_v2.graph_embeddings
+          python -m ma_rank_v2.vector_retrieval
+
+      - name: Execute unit and live integration tests
+        run: |
+          python -m pytest tests/ -q --cov=ma_rank_v2 --cov-report=term-missing

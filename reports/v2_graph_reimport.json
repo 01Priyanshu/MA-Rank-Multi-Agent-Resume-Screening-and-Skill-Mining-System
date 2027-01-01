@@ -1,0 +1,85 @@
+{
+  "actual_counts": {
+    "co_occurrence_weight": 287660,
+    "evidence": 108143,
+    "has_evidence": 108143,
+    "jobs": 6000,
+    "mentions": 108143,
+    "prefers": 12000,
+    "requires": 20942,
+    "resumes": 12000,
+    "skills": 60
+  },
+  "batch_size": 500,
+  "co_occurrence_edges": 1770,
+  "dataset_fingerprint": "d0f593a1543da467846f2e41194d6b64869fd909ccad738a99b91cc838424691",
+  "domain_nodes": 126203,
+  "elapsed_seconds": 8.169,
+  "expected_counts": {
+    "co_occurrence_weight": 287660,
+    "evidence": 108143,
+    "has_evidence": 108143,
+    "jobs": 6000,
+    "mentions": 108143,
+    "prefers": 12000,
+    "requires": 20942,
+    "resumes": 12000,
+    "skills": 60
+  },
+  "synthetic": true,
+  "top_skill_pairs": [
+    {
+      "frequency": 1240,
+      "skill_a": "Python",
+      "skill_b": "SQL"
+    },
+    {
+      "frequency": 1234,
+      "skill_a": "Docker",
+      "skill_b": "Python"
+    },
+    {
+      "frequency": 1198,
+      "skill_a": "Pandas",
+      "skill_b": "Python"
+    },
+    {
+      "frequency": 1170,
+      "skill_a": "FastAPI",
+      "skill_b": "Python"
+    },
+    {
+      "frequency": 1165,
+      "skill_a": "Python",
+      "skill_b": "Statistics"
+    },
+    {
+      "frequency": 1119,
+      "skill_a": "Data Warehousing",
+      "skill_b": "SQL"
+    },
+    {
+      "frequency": 1106,
+      "skill_a": "Docker",
+      "skill_b": "Kubernetes"
+    },
+    {
+      "frequency": 1094,
+      "skill_a": "Power BI",
+      "skill_b": "SQL"
+    },
+    {
+      "frequency": 1092,
+      "skill_a": "Excel",
+      "skill_b": "SQL"
+    },
+    {
+      "frequency": 1084,
+      "skill_a": "SQL",
+      "skill_b": "Tableau"
+    }
+  ],
+  "total_relationships": 250998,
+  "validation_failures": {},
+  "validation_passed": true
+}
