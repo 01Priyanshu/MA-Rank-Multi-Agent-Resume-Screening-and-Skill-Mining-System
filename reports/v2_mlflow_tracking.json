@@ -1,0 +1,44 @@
+{
+  "experiment": "MA-Rank-V2-Retrieval-Benchmark",
+  "experiment_id": "1",
+  "tracking_uri": "sqlite:///mlflow.db",
+  "benchmark_runs": 6,
+  "runs": [
+    {
+      "method": "bm25",
+      "split": "validation",
+      "run_id": "8ecefde1d4a64b0188c3c6c32fdf977a",
+      "status": "registered"
+    },
+    {
+      "method": "native_graph",
+      "split": "validation",
+      "run_id": "9ebdf1f2b52e44a58aed213fe489fa29",
+      "status": "registered"
+    },
+    {
+      "method": "bm25",
+      "split": "validation",
+      "run_id": "9766eb8bac1340ffbd1db290ab8de082",
+      "status": "registered"
+    },
+    {
+      "method": "cached_graph",
+      "split": "validation",
+      "run_id": "5d023f9393254a2688bc3948aef42fb5",
+      "status": "registered"
+    },
+    {
+      "method": "bm25",
+      "split": "test",
+      "run_id": "0a160273a1324f20a899cfb7665d47b0",
+      "status": "registered"
+    },
+    {
+      "method": "cached_graph",
+      "split": "test",
+      "run_id": "b52d020666e9478e93c5d7ee5fdebfec",
+      "status": "registered"
+    }
+  ]
+}
