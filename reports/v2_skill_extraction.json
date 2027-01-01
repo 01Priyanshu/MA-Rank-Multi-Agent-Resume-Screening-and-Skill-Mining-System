@@ -1,0 +1,13 @@
+{
+  "evidence_extracted": 108143,
+  "evidence_status": {
+    "demonstrated": 86645,
+    "learning": 12773,
+    "negated": 8725
+  },
+  "jobs_processed": 6000,
+  "preferred_skills": 12000,
+  "required_skills": 20942,
+  "resumes_processed": 12000,
+  "unique_skills": 60
+}
