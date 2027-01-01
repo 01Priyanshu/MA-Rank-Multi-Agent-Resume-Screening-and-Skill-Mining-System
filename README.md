@@ -1,175 +1,636 @@
-# MA-Rank: Multi-Agent Resume Screening and Skill Mining System
+# MA-Rank | Multi-Agent Resume Screening & Skill Mining System
 
-**Arizona State University**
- 
-| Name | Email | 
-|------|-------|
-| Disha Chaturvedi | dchatur6@asu.edu |
-| Zaina Mushtaq | zmushta1@asu.edu |
-| Adarsh Mohan | amohan78@asu.edu |
-| Priyanshu Patra | ppatra1@asu.edu |
+An explainable AI retrieval research system combining knowledge graphs,
+graph-derived embeddings, semantic vector search, multi-agent orchestration,
+evidence verification, and reproducible ranking evaluation.
 
----
+![Python](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)
+![Neo4j](https://img.shields.io/badge/Neo4j-5.26-018BFF?logo=neo4j&logoColor=white)
+![LangGraph](https://img.shields.io/badge/LangGraph-Orchestration-1C3C3C)
+![FastAPI](https://img.shields.io/badge/FastAPI-REST_API-009688?logo=fastapi&logoColor=white)
+![MLflow](https://img.shields.io/badge/MLflow-Experiment_Tracking-0194E2?logo=mlflow&logoColor=white)
+![Docker](https://img.shields.io/badge/Docker-Containerized-2496ED?logo=docker&logoColor=white)
+![Tests](https://img.shields.io/badge/Local_Validation-193_Passed-success)
 
-## Description
+**V2 Developer:** Priyanshu Patra
 
-MA-Rank is a multi-agent resume screening framework that converts resumes and job descriptions into structured Neo4j knowledge graph representations and generates transparent, explainable candidate rankings. It addresses the core limitations of keyword-based ATS systems — poor semantic matching, lack of transparency, and no uncertainty signaling — by using five specialized agents for extraction, normalization, graph writing, ranking, and consensus evaluation.
+**Research scope:** Synthetic data and controlled information retrieval experiments.
+This system is not intended for real-world hiring decisions.
 
 ---
 
 ## Overview
 
-Automated resume screening systems commonly fail due to rigid keyword matching, opaque scoring, and inconsistent document formatting. MA-Rank resolves these issues by structuring both resumes and job descriptions into a shared skill graph, enabling multi-dimensional candidate comparison with full explainability. The system outputs ranked candidate shortlists with matched skills, missing skills, experience and education fit, score breakdowns, uncertainty labels, and consensus reasoning.
+MA-Rank investigates how structured skill evidence, graph relationships and
+semantic retrieval can improve candidate-document ranking compared with
+traditional lexical information retrieval.
+
+Version 2 introduces a reproducible synthetic research corpus, a Neo4j
+knowledge graph, independently evaluated skill extraction, graph-derived
+embeddings, native vector indexing, dual-path retrieval, cached graph
+projections, LangGraph orchestration and verified local LLM explanations.
+
+The original Arizona State University academic team project is preserved
+in [README.legacy.md](README.legacy.md), including its original contributors
+and implementation. V2 is an independent extension by Priyanshu Patra.
+
+---
+
+## Application Preview
+
+![MA-Rank Dashboard](docs/screenshots/ma-rank-dashboard.png)
+
+The FastAPI-hosted dashboard supports synthetic job selection, native
+graph retrieval, cached retrieval, verified source citations and optional
+local LLM explanations.
+
+![Evidence Verification](docs/screenshots/evidence-verification.png)
+
+---
+
+## Benchmark Results
+
+### Held-out synthetic ranking evaluation
+
+| Metric | BM25 | Cached MA-Rank V2 |
+|---|---:|---:|
+| Precision@10 | 13.94% | **100.00%** |
+| nDCG@10 | 0.0961 | **1.0000** |
+| Recall@10 | 1.07% | **9.30%** |
+| Median latency | 3.295 ms | **0.463 ms** |
+| P95 latency | 3.942 ms | **0.675 ms** |
+| Mean latency | 3.370 ms | **0.492 ms** |
+
+- **Evaluation corpus:** 12,000 synthetic resumes.
+- **Held-out queries:** All 914 test job descriptions.
+- **Median retrieval latency reduction:** 85.95%.
+- **Median retrieval speedup:** 7.12x.
+- **Cached graph initialization:** 3.30 seconds.
+- **Numerical matrix storage:** 2.84 MB, excluding textual evidence,
+  Python objects and runtime overhead.
+
+These measurements were recorded on a local Windows development machine
+using Python 3.12 and a populated Neo4j database.
+
+### Evaluation methodology
+
+The benchmark uses a fixed random seed and separate training, validation
+and test job groups. Identical requirement signatures are assigned to the
+same split.
+
+Binary relevance requires all specified synthetic skills to meet their
+minimum experience thresholds. Graded relevance additionally rewards
+demonstrated preferred skills.
+
+The BM25 baseline uses an indexed sparse representation of the raw
+synthetic resume text. Both methods are warmed before measurement and
+evaluated on the same queries.
+
+The cached ranking implementation uses the same qualification criteria
+as the synthetic relevance rubric. Its strong benchmark performance
+therefore demonstrates correctness under a controlled retrieval
+experiment, not generalization to real candidates.
+
+The reported latency improvement measures warmed ranking queries.
+Graph initialization, API overhead and LLM inference are excluded.
+
+The native Neo4j graph retrieval mode remains available separately.
+On 30 validation queries, it achieved 100% Precision@10 with a median
+latency of 120.56 ms before cached projection optimization.
+
+### MLflow experiment tracking
+
+![MLflow Benchmark Comparison](docs/screenshots/mlflow-benchmark-comparison.png)
+
+Six experiment runs were recorded:
+
+- BM25 and native graph retrieval on validation queries.
+- BM25 and cached graph retrieval on validation queries.
+- BM25 and cached graph retrieval on all held-out test queries.
+
+Measured metrics, experiment parameters, report fingerprints and benchmark
+artifacts are registered in a local MLflow tracking database.
+
+---
+
+## Dataset and Knowledge Graph
+
+| Component | Scale |
+|---|---:|
+| Synthetic resumes | 12,000 |
+| Synthetic jobs | 6,000 |
+| Technical domains | 10 |
+| Canonical skills | 60 |
+| Extracted evidence passages | 108,143 |
+| Graph domain nodes | 126,203 |
+| Graph relationships | 250,998 |
+| Weighted skill co-occurrence edges | 1,770 |
+| Skill embeddings | 60 |
+| Resume embeddings | 12,000 |
+| Job embeddings | 6,000 |
+| Embedding dimensions | 32 |
+
+### Job query splits
+
+| Split | Queries |
+|---|---:|
+| Training | 4,197 |
+| Validation | 889 |
+| Test | 914 |
+
+The corpus is generated deterministically using seed 42. No real candidate
+identities or private recruitment records are needed by the V2 workflow.
+
+Ground-truth files are maintained separately from the documents consumed
+by the extraction and retrieval pipelines.
 
 ---
 
 ## System Architecture
 
-The pipeline consists of six phases, each handled by a dedicated agent:
-
-| Phase | Agent | Responsibility |
-|-------|-------|----------------|
-| 1 | Parser Agent | Extracts name, email, experience, education, skills from resumes & JDs |
-| 2 | Normalizer Agent | Deduplicates skills, maps aliases, standardizes education & experience |
-| 3 | Knowledge Graph Writer | Writes nodes and relationships to Neo4j using MERGE queries |
-| 4 | Matcher / Ranker Agent | Computes composite ranking score across 7 dimensions |
-| 5 | Consensus Agent | Second-pass evaluation; flags uncertainty and recommends human review |
-| 6 | Streamlit UI | Recruiter-facing interface for job upload, resume upload, and ranking |
-
-### Neo4j Ontology
-
+```mermaid
+flowchart TD
+    A[Synthetic document generation] --> B[Evidence-aware NLP]
+    B --> C[Neo4j knowledge graph]
+    C --> D[Random-walk graph embeddings]
+    D --> E[Native Neo4j HNSW vector index]
+    C --> F[Graph requirement traversal]
+    E --> G[Dual-path retrieval and reranking]
+    F --> G
+    C --> H[Cached graph projection]
+    D --> H
+    G --> I[LangGraph workflow]
+    H --> I
+    I --> J[Source evidence retrieval]
+    J --> K[Independent verification]
+    K --> L[Deterministic explanation]
+    K --> M[Optional Qwen3 structured generation]
+    M --> N[LLM claim verification]
+    N --> L
+    L --> O[FastAPI and research dashboard]
+    G --> P[Comparative evaluation]
+    H --> P
+    P --> Q[MLflow experiment tracking]
 ```
-(:Category)-[:HAS_JOB]->(:Job)-[:REQUIRES]->(:Skill)<-[:HAS_SKILL]-(:Candidate)
+
+### 1. Evidence-aware NLP
+
+The rule-based extraction engine converts synthetic passages into
+structured evidence containing:
+
+- Canonical skill names and normalized aliases.
+- Experience duration.
+- Demonstrated, learning or negated skill status.
+- Unique source identifiers.
+- Exact source-text boundaries.
+
+All 108,143 evidence passages and 6,000 job descriptions matched their
+synthetic ground-truth records. Evidence extraction F1 and citation
+validity were both 1.0 on these controlled templates.
+
+### 2. Neo4j Knowledge Graph
+
+The graph contains Resume, Job, Skill and Evidence domain nodes.
+
+Relationships include:
+
+- HAS_EVIDENCE
+- MENTIONS
+- REQUIRES
+- PREFERS
+- CO_OCCURS
+
+Weighted co-occurrence relationships are learned from demonstrated skill
+evidence. Negated and learning-only mentions do not contribute to
+co-occurrence learning.
+
+Ingestion supports batched transactions, uniqueness constraints,
+dataset fingerprints and repeatable MERGE operations.
+
+A second ingestion preserved identical graph node and relationship counts.
+
+### 3. Graph-Derived Embeddings
+
+The embedding pipeline applies:
+
+1. Symmetric weighted adjacency construction.
+2. Lazy random-walk diffusion.
+3. Positive pointwise mutual information (PPMI).
+4. Singular value decomposition (SVD).
+5. Vector normalization.
+6. Weighted skill-vector pooling for resumes and jobs.
+
+The resulting 18,060 vectors are stored in Neo4j.
+
+The implementation computes custom embeddings from Neo4j graph
+relationships rather than using a prebuilt graph embedding model.
+
+### 4. Native Vector Search and Graph Reranking
+
+The native retrieval mode combines:
+
+- Neo4j HNSW cosine vector search.
+- Graph traversal over required skills and experience thresholds.
+- Candidate merging and deduplication.
+- Evidence-aware reranking.
+
+An initial five-query ANN experiment returned 81% mean Recall@100
+relative to exact vector search.
+
+ANN recall measures agreement with exact vector neighbors, not candidate
+ranking relevance.
+
+### 5. Cached Graph Projection
+
+The optimized retrieval mode initializes a read-only numerical projection
+from Neo4j and performs:
+
+- Vectorized experience filtering.
+- Qualification-aware shortlisting.
+- Exact cosine similarity over the shortlisted candidates.
+- Final evidence-aware ranking.
+- Explanation construction for selected results.
+
+This mode does not precompute or cache ranking responses. It avoids
+repeated database traversal during warmed candidate ranking and requires
+reinitialization when the graph changes.
+
+### 6. Ranking Scoring Model
+
+The experimental ranking score combines:
+
+| Component | Weight |
+|---|---:|
+| Required qualification coverage | 65% |
+| Experience threshold attainment | 15% |
+| Preferred skill coverage | 10% |
+| Graph embedding similarity | 10% |
+
+Required qualification coverage is prioritized before the composite score.
+
+### 7. LangGraph Multi-Agent Orchestration
+
+Five deterministic agents coordinate the core workflow:
+
+1. Job Analysis Agent.
+2. Retrieval and Ranking Agent.
+3. Evidence Retrieval Agent.
+4. Evidence Verification Agent.
+5. Explanation Agent.
+
+The optional LLM workflow adds structured model generation and independent
+claim verification stages.
+
+### 8. Verified GraphRAG
+
+The optional local Qwen3 4B Instruct model generates structured claims
+using source evidence retrieved from Neo4j.
+
+The verification layer checks:
+
+- Candidate identifiers.
+- Evidence identifiers.
+- Canonical skill names.
+- Experience durations.
+- Required and preferred skill classification.
+- Duplicate, omitted and unsupported claims.
+
+Final readable explanations are rendered from the validated claims.
+Unsupported model responses trigger deterministic grounded fallback.
+
+The LLM is not responsible for ranking or determining qualifications.
+
+In the recorded local inference example, all six generated claims were
+verified. Model inference took approximately 19.47 seconds and is
+measured separately from retrieval latency.
+
+---
+
+## Technology Stack
+
+| Layer | Technologies |
+|---|---|
+| Programming | Python 3.12, JavaScript, HTML, CSS |
+| NLP and extraction | Regular expressions, skill ontology |
+| Numerical computing | NumPy, SciPy |
+| Machine learning and retrieval | Scikit-learn, BM25, PPMI, SVD |
+| Knowledge graph | Neo4j, Cypher |
+| Vector search | Neo4j native HNSW vector index |
+| AI orchestration | LangGraph |
+| Local LLM | Ollama, Qwen3 4B Instruct |
+| Experiment tracking | MLflow, SQLite |
+| API | FastAPI, Pydantic, Uvicorn |
+| Testing | Pytest, pytest-cov, HTTPX |
+| Deployment | Docker, Docker Compose |
+| Code quality and automation | Ruff, GitHub Actions |
+
+---
+
+## Project Structure
+
+```text
+MA-Rank/
+??? ma_rank/                         # Original academic implementation
+??? ma_rank_v2/
+?   ??? generate_data.py             # Synthetic dataset generation
+?   ??? skill_extraction.py          # Evidence-aware NLP
+?   ??? evaluate_extraction.py       # Extraction evaluation
+?   ??? graph_ingestion.py           # Neo4j graph construction
+?   ??? graph_embeddings.py          # Graph-derived representations
+?   ??? vector_retrieval.py          # Native HNSW retrieval
+?   ??? graph_ranking.py             # Dual-path ranking
+?   ??? cached_ranking.py            # Optimized graph projection
+?   ??? ranking_benchmark.py         # Native retrieval evaluation
+?   ??? cached_benchmark.py          # Cached retrieval evaluation
+?   ??? experiment_tracking.py       # MLflow registration
+?   ??? agent_workflow.py            # LangGraph orchestration
+?   ??? llm_graphrag.py              # Verified local LLM generation
+?   ??? api.py                       # FastAPI service
+?   ??? static/index.html            # Research dashboard
+??? tests/                          # Unit and integration tests
+??? reports/                        # Measured benchmark reports
+??? docs/screenshots/               # Application screenshots
+??? .github/workflows/v2-ci.yml       # CI pipeline
+??? Dockerfile.v2
+??? Dockerfile.v2.dockerignore
+??? docker-compose.v2.yml            # Neo4j service
+??? docker-compose.api.yml           # Application service
+??? requirements-v2.txt             # Development dependencies
+??? requirements-api.txt            # Runtime dependencies
+??? README.legacy.md                 # Original academic project
+??? README.md
 ```
 
 ---
 
-## Ranking Score Formula
+## Getting Started
 
-The composite candidate score is calculated as:
+### Prerequisites
 
-```
-Score = 0.40 × skill_match_ratio
-      + 0.15 × jaccard_score
-      + 0.15 × weighted_skill_score
-      + 0.10 × semantic_score        (TF-IDF Cosine Similarity)
-      + 0.10 × experience_score
-      + 0.05 × education_score
-      + 0.05 × guttman_score         (domain-specific skill hierarchy)
-```
+- Python 3.12
+- Docker Desktop or Docker Engine with Compose
+- Git
+- Optional: Ollama with qwen3:4b-instruct
 
-Uncertainty is calculated separately based on skill coverage, missing skills, education evidence, and experience signals.
-
----
-
-## Dataset
-
-| Dataset | Source | Size |
-|---------|--------|------|
-| LinkedIn Job Postings | Kaggle | 922,000+ job postings across 11 CSV files |
-| Resume Dataset | Kaggle | 2,484 resumes with extracted text |
-
-After filtering to **sales** and **technology** domains:
-- **1,534 jobs** (868 sales, 666 technology)
-- **500 augmented resumes**
-
----
-
-## Evaluation Results
-
-### Baseline Ranking Comparison (AI/ML Developer @ Hykmann Technologies)
-
-| Method | Precision@5 | Precision@10 | nDCG@10 | MRR |
-|--------|-------------|--------------|---------|-----|
-| Keyword Overlap | 1.00 | 0.70 | 1.0000 | 1.00 |
-| BM25 | 0.40 | 0.50 | 0.9368 | 1.00 |
-| **MA-Rank** | **1.00** | **0.80** | **0.9743** | **1.00** |
-
-MA-Rank produced the strongest top-10 shortlist with 8 out of 10 candidates judged relevant.
-
-### Skill Deterioration Test
-
-| Candidate | Rank | Score | Skill Match | Experience Fit | Uncertainty |
-|-----------|------|-------|-------------|----------------|-------------|
-| Original | 1 | 3.761 | 40% | 20% | Medium |
-| Deteriorated | 7 | 2.237 | 20% | 0% | High |
-
-MA-Rank correctly penalized the weaker profile, dropping it from rank 1 to rank 7 with an elevated uncertainty label.
-
----
-
-## Repository Structure
-
-```
-├── data/
-│   ├── job_postings/          # Cleaned LinkedIn job postings (sales & tech)
-│   └── resumes/               # Augmented resume dataset
-├── agents/
-│   ├── parser_agent.py        # Resume and JD extraction
-│   ├── normalizer_agent.py    # Skill normalization and alias mapping
-│   ├── graph_writer_agent.py  # Neo4j MERGE-based graph writing
-│   ├── ranker_agent.py        # Composite scoring and uncertainty
-│   └── consensus_agent.py    # Second-pass evaluation and risk flagging
-├── app/
-│   └── streamlit_app.py       # Recruiter-facing Streamlit UI
-├── notebooks/                 # Evaluation and analysis notebooks
-└── README.md
-```
-
----
-
-## Requirements
+### 1. Clone the repository
 
 ```bash
-pip install pandas numpy streamlit neo4j sentence-transformers scikit-learn scipy pyxlsb
+git clone https://github.com/01Priyanshu/MA-Rank-Multi-Agent-Resume-Screening-and-Skill-Mining-System.git
+cd MA-Rank-Multi-Agent-Resume-Screening-and-Skill-Mining-System
 ```
 
-A running **Neo4j** instance is required. Configure connection credentials in your environment or a `.env` file:
+### 2. Create the Python environment
 
+Windows PowerShell:
+
+```powershell
+py -3.12 -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements-v2.txt
 ```
-NEO4J_URI=bolt://localhost:7687
-NEO4J_USER=neo4j
-NEO4J_PASSWORD=your_password
+
+macOS or Linux:
+
+```bash
+python3.12 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements-v2.txt
 ```
 
+### 3. Configure the local database
+
+Windows PowerShell:
+
+```powershell
+if (-not (Test-Path .env.v2)) {
+    $password = [guid]::NewGuid().ToString("N")
+    "MA_RANK_NEO4J_PASSWORD=$password" |
+        Set-Content .env.v2 -Encoding Ascii
+}
+
+$env:MA_RANK_NEO4J_PASSWORD = (Get-Content .env.v2 -TotalCount 1).Split("=", 2)[1]
+```
+
+macOS or Linux:
+
+```bash
+if [ ! -f .env.v2 ]; then
+  printf 'MA_RANK_NEO4J_PASSWORD=%s\n' "$(openssl rand -hex 16)" > .env.v2
+fi
+
+set -a
+source .env.v2
+set +a
+```
+
+The local configuration file is excluded from Git.
+
+### 4. Start Neo4j
+
+```bash
+docker compose --env-file .env.v2 -f docker-compose.v2.yml -p ma-rank-v2 up -d --wait
+```
+
+### 5. Initialize the research dataset and graph
+
+```bash
+python -m ma_rank_v2.generate_data --resumes 12000 --jobs 6000 --seed 42
+python -m ma_rank_v2.skill_extraction
+python -m ma_rank_v2.evaluate_extraction
+python -m ma_rank_v2.graph_ingestion
+python -m ma_rank_v2.graph_embeddings
+python -m ma_rank_v2.vector_retrieval
+```
+
+These commands generate local data and recreate the corresponding reports.
+Generated datasets are excluded from Git.
+
+### 6. Launch the containerized API
+
+```bash
+docker compose --env-file .env.v2 -f docker-compose.v2.yml -f docker-compose.api.yml -p ma-rank-v2 up -d --build --wait
+```
+
+The graph must be initialized before starting the API.
+
+### Local services
+
+| Service | Address |
+|---|---|
+| Research dashboard | http://127.0.0.1:8002/dashboard |
+| Swagger API documentation | http://127.0.0.1:8002/docs |
+| API health | http://127.0.0.1:8002/health |
+| Neo4j Browser | http://127.0.0.1:7475 |
+| Neo4j Bolt | bolt://127.0.0.1:7688 |
+
+The Docker services are published only on localhost.
+
 ---
 
-## Key Features
+## API Reference
 
-- **Semantic skill normalization** with alias dictionaries (cosine similarity threshold: 0.85)
-- **Incremental graph updates** — new jobs and resumes added without full rebuild
-- **Must-have vs. nice-to-have skill** separation from job descriptions
-- **Uncertainty scoring** to flag borderline candidates for human review
-- **Dual-agent consensus** to guard against single-model bias
-- **Streamlit UI** with job uploader, resume uploader, and ranked candidate view
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | /health | Verify API and database connectivity |
+| GET | /api/v2/jobs | Browse synthetic job profiles |
+| GET | /api/v2/jobs/{job_id} | Retrieve skill requirements |
+| POST | /api/v2/rank | Execute synthetic retrieval |
+| GET | /api/v2/benchmark | Retrieve held-out benchmark summary |
+| GET | /dashboard | Open research dashboard |
+| GET | /docs | Interactive API documentation |
+
+### Example ranking request
+
+```json
+{
+  "job_id": "JOB-000001",
+  "top_k": 5,
+  "mode": "cached",
+  "explanation": "verified"
+}
+```
+
+Available retrieval modes:
+
+- cached
+- native
+
+Available explanation modes:
+
+- none
+- verified
+- llm
+
+The LLM explanation mode is restricted to a maximum of three candidates
+per request.
+
+If the Docker container cannot access the host Ollama service, the
+application uses its deterministic explanation fallback.
 
 ---
 
-## Limitations
+## Reproduce Experiments
 
-- Evaluation currently covers a single job posting — broader benchmarking needed
-- Manual relevance labeling introduces subjectivity; inter-annotator agreement not yet measured
-- Scope limited to sales and technology domains
+### Native graph validation
+
+```bash
+python -m ma_rank_v2.ranking_benchmark --split validation --queries 30
+```
+
+### Optimized validation
+
+```bash
+python -m ma_rank_v2.cached_benchmark --split validation --queries 30 --seed 42
+```
+
+### Full held-out evaluation
+
+```bash
+python -m ma_rank_v2.cached_benchmark --split test --queries 914 --seed 42 --report reports/v2_cached_test.json
+```
+
+### MLflow tracking
+
+```bash
+python -m ma_rank_v2.experiment_tracking
+mlflow ui --backend-store-uri sqlite:///mlflow.db --host 127.0.0.1 --port 5001
+```
+
+MLflow UI: http://127.0.0.1:5001
+
+The tracking module registers previously measured benchmark reports and
+avoids duplicate runs using report fingerprints.
+
+### Measured Reports
+
+| Report | Description |
+|---|---|
+| [Dataset generation](reports/v2_data_generation.json) | Corpus sizes and checksums |
+| [Extraction evaluation](reports/v2_extraction_evaluation.json) | Skill and citation accuracy |
+| [Graph ingestion](reports/v2_graph_ingestion.json) | Graph reconciliation |
+| [Graph reimport](reports/v2_graph_reimport.json) | Repeatable ingestion |
+| [Graph embeddings](reports/v2_graph_embeddings.json) | Stored embeddings |
+| [Vector retrieval](reports/v2_vector_retrieval.json) | ANN evaluation |
+| [Native validation](reports/v2_validation_benchmark.json) | Initial retrieval benchmark |
+| [Cached validation](reports/v2_cached_validation.json) | Optimized validation benchmark |
+| [Held-out test](reports/v2_cached_test.json) | Final comparative results |
+| [Agent workflow](reports/v2_agent_workflow.json) | LangGraph execution |
+| [GraphRAG example](reports/v2_graphrag_example.json) | Local model verification |
+| [MLflow tracking](reports/v2_mlflow_tracking.json) | Registered experiment metadata |
+
+Re-running benchmarks may produce different latency measurements depending
+on hardware, system load and software versions.
 
 ---
 
-## Future Work
+## Testing and Reliability
 
-- Expand evaluation across more job categories and domains
-- Increase relevance-labeled test cases with actual hiring outcome data
-- Explore bias mitigation strategies in the extraction and ranking pipeline
+The full local validation completed successfully with:
+
+- 193 passing test cases.
+- 59% overall statement coverage.
+- 94% FastAPI statement coverage.
+- 83% LangGraph workflow statement coverage.
+- 83% graph ranking statement coverage.
+- Zero Ruff lint errors.
+
+The total includes default regression tests, full-dataset validation and
+live Neo4j integration tests.
+
+Default test command:
+
+```bash
+python -m pytest tests/ -q
+```
+
+Full validation on Windows PowerShell:
+
+```powershell
+$env:MA_RANK_DATA_DIR = "data_v2"
+$env:MA_RANK_LIVE_TESTS = "1"
+
+ruff check ma_rank_v2/ tests/
+python -m pytest tests/ -q --cov=ma_rank_v2 --cov-report=term-missing
+```
+
+Live validation requires the initialized Neo4j database.
+
+The GitHub Actions workflow provisions an isolated Neo4j service,
+regenerates synthetic data, initializes graph embeddings and executes the
+unit and integration test suite.
 
 ---
 
-## References
+## Limitations and Responsible Use
 
-1. Lo et al. (2025). AI Hiring with LLMs: A Context-Aware and Explainable Multi-Agent Framework. *CVPRW*. doi:10.1109/CVPRW67362.2025.00402
-2. Bhattacharya & Verbert (2025). Let's Get You Hired. *arXiv*. doi:10.48550/arXiv.2505.20312
-3. Dharmendra et al. (2025). NLP-Powered Resume Screening and Ranking System. *ICDT*. doi:10.1109/ICDT63985.2025.10986338
-4. Tanberk et al. (2023). Resume Matching Framework via Ranking and Sorting. *UBMK*. doi:10.1109/UBMK59864.2023.10286605
-5. Cenikj et al. (2021). Skills NER for Creating a Skill Inventory. *IEEE Big Data*. doi:10.1109/BigData52589.2021.9671435
-6. Upadhyay et al. (2021). Explainable Job-Posting Recommendations Using Knowledge Graphs. *IEEE SMC*. doi:10.1109/SMC52423.2021.9658757
-7. Leela et al. (2025). Skill-Based Recommender System using Knowledge Graphs. *ICMNWC*. doi:10.1109/ICMNWC66779.2025.11354307
-8. Li et al. (2021). Resume Information Extraction Using BERT-BiLSTM-CRF. *ICCT*. doi:10.1109/ICCT52962.2021.9657937
-9. Zhang et al. (2022). Are Male Candidates Better than Females? Debiasing BERT Resume Retrieval. *IEEE SMC*. doi:10.1109/SMC53654.2022.9945184
-10. Petrican et al. (2017). Ontology-based Skill Matching Algorithms. *ICCP*. doi:10.1109/ICCP.2017.8117005
+- The evaluation corpus is synthetic and uses controlled templates.
+- The qualification rubric closely aligns with the ranking algorithm.
+- Results do not establish real-world recruitment effectiveness.
+- Skill co-occurrence does not imply real-world skill equivalence.
+- Local LLM inference is significantly slower than retrieval.
+- Verified claims depend on the correctness of the source data.
+- Cached retrieval requires reinitialization when the graph changes.
+- The service is a local research application, not a hardened
+  multi-tenant production hiring system.
+- Benchmark and experiment orchestration coverage can be improved.
+
+Future research could investigate independently annotated relevance
+datasets, more diverse language patterns, retrieval ablations and
+broader generalization evaluation.
+
+---
+
+## Author
+
+**Priyanshu Patra**
+
+Independent V2 development, graph retrieval research, implementation,
+benchmarking, evaluation, testing and application deployment.
+
+- [GitHub](https://github.com/01Priyanshu)
+- [LinkedIn](https://www.linkedin.com/in/priyanshu-patra-01gg/)
+- [Portfolio](https://01priyanshu.github.io/Priyanshu-Patra/)
+
+Original academic team contributors and project details are documented
+in [README.legacy.md](README.legacy.md).
+
