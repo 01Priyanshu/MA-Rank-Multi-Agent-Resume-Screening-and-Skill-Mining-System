@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MA-Rank | Graph Retrieval Research</title>
+<style>
+*{box-sizing:border-box}
+:root{
+  --bg:#f3f6fa;--panel:#fff;--ink:#17253a;--muted:#66758a;
+  --line:#dce4ed;--blue:#245fc5;--green:#087d6b;--nav:#11233b;
+}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:Inter,"Segoe UI",Arial,sans-serif;font-size:14px
+}
+header{
+  background:var(--nav);color:#fff;padding:22px 5%;
+  display:flex;justify-content:space-between;align-items:center;gap:20px
+}
+header h1{font-size:24px;margin:0 0 5px;letter-spacing:-.6px}
+header p{margin:0;color:#b3c4d9;font-size:13px}
+header a{color:#d8e8ff;text-decoration:none}
+main{max-width:1440px;margin:auto;padding:28px 5% 50px}
+.status{
+  margin-bottom:18px;display:flex;align-items:center;
+  flex-wrap:wrap;gap:12px;color:var(--muted)
+}
+.pill{
+  display:inline-block;padding:5px 10px;border-radius:20px;
+  background:#dcefe9;color:var(--green);font-size:12px;font-weight:600
+}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.card{
+  background:var(--panel);border:1px solid var(--line);
+  border-radius:12px;padding:20px
+}
+.metric-label{color:var(--muted);font-size:13px;font-weight:500}
+.metric-value{
+  color:var(--ink);font-size:32px;font-weight:650;
+  letter-spacing:-1px;margin:9px 0
+}
+.metric-note{font-size:12px;color:var(--muted)}
+.grid2{display:grid;grid-template-columns:1.5fr 1fr;gap:16px;margin-top:16px}
+h2{font-size:17px;margin:0 0 14px;letter-spacing:-.2px}
+h3{font-size:14px;margin:14px 0 8px}
+.section{margin-top:18px}
+label{display:block;font-weight:600;font-size:12px;margin-bottom:7px}
+input,select,button{font:inherit}
+input,select{
+  background:#fff;border:1px solid #cbd6e3;
+  border-radius:7px;padding:11px;width:100%;color:var(--ink)
+}
+input:focus,select:focus{outline:2px solid #b9d3ff}
+.form-grid{
+  display:grid;grid-template-columns:1.2fr 1fr 1.2fr .65fr;
+  gap:14px;align-items:end
+}
+button{
+  margin-top:16px;background:var(--blue);border:0;color:#fff;
+  font-weight:600;padding:11px 22px;border-radius:7px;cursor:pointer
+}
+button:disabled{opacity:.55;cursor:wait}
+.secondary{font-size:12px;color:var(--muted);line-height:1.7}
+.bar-label{display:flex;justify-content:space-between;margin:10px 0 6px}
+.track{height:10px;background:#eaf0f6;border-radius:8px;overflow:hidden}
+.bar{height:100%;background:var(--blue);border-radius:8px;min-width:2px}
+.bar.baseline{background:#94a5ba}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:650px}
+th{
+  text-align:left;color:var(--muted);font-size:11px;
+  padding:12px 10px;border-bottom:1px solid var(--line);
+  text-transform:uppercase;letter-spacing:.4px
+}
+td{
+  padding:14px 10px;border-bottom:1px solid #e8edf3;
+  vertical-align:middle
+}
+tr:last-child td{border-bottom:0}
+.score{font-weight:700;color:var(--green)}
+.skill{
+  display:inline-block;border:1px solid #dce5f0;
+  background:#f5f8fc;padding:5px 8px;margin:3px;
+  border-radius:6px;font-size:12px
+}
+.details{margin-top:18px}
+details{
+  border:1px solid var(--line);border-radius:8px;
+  padding:12px 14px;margin-top:10px;background:#fff
+}
+summary{cursor:pointer;font-weight:600}
+.evidence{
+  margin-top:10px;padding:10px 12px;background:#f5f8fc;
+  border-left:3px solid var(--blue);border-radius:3px
+}
+.evidence p{margin:4px 0;line-height:1.5;overflow-wrap:anywhere}
+.evidence code{font-size:11px;color:var(--blue)}
+.error{color:#a52b37}
+.footer{margin-top:24px;color:var(--muted);font-size:12px}
+@media(max-width:900px){
+  .metrics{grid-template-columns:repeat(2,1fr)}
+  .grid2{grid-template-columns:1fr}
+  .form-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:520px){
+  main{padding:18px}
+  header{padding:18px}
+  .metrics{gap:10px}.card{padding:14px}
+  .metric-value{font-size:25px}
+  .form-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>MA-Rank <span style="color:#80b9ff">V2</span></h1>
+    <p>Knowledge Graph Retrieval &amp; Evidence Verification</p>
+  </div>
+  <a href="/docs" target="_blank" rel="noopener">API Documentation</a>
+</header>
+
+<main>
+  <div class="status">
+    <span class="pill" id="health">Connecting</span>
+    <span id="system-info"></span>
+    <span class="secondary">Synthetic research only</span>
+  </div>
+
+  <div class="metrics">
+    <div class="card">
+      <div class="metric-label">Resume corpus</div>
+      <div class="metric-value" id="resumes">-</div>
+      <div class="metric-note">Synthetic documents</div>
+    </div>
+    <div class="card">
+      <div class="metric-label">Job descriptions</div>
+      <div class="metric-value" id="jobs">-</div>
+      <div class="metric-note">Synthetic research queries</div>
+    </div>
+    <div class="card">
+      <div class="metric-label">Held-out Precision@10</div>
+      <div class="metric-value" id="precision">-</div>
+      <div class="metric-note" id="test-scope">Test benchmark</div>
+    </div>
+    <div class="card">
+      <div class="metric-label">Median latency reduction</div>
+      <div class="metric-value" id="reduction">-</div>
+      <div class="metric-note">Cached retrieval vs. BM25</div>
+    </div>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <h2>Run retrieval experiment</h2>
+      <form id="rank-form">
+        <div class="form-grid">
+          <div>
+            <label for="job">Synthetic job ID</label>
+            <input id="job" value="JOB-000001" list="job-list" required>
+            <datalist id="job-list"></datalist>
+          </div>
+          <div>
+            <label for="mode">Retrieval mode</label>
+            <select id="mode">
+              <option value="cached">Cached graph</option>
+              <option value="native">Native Neo4j</option>
+            </select>
+          </div>
+          <div>
+            <label for="explanation">Explanation</label>
+            <select id="explanation">
+              <option value="verified">Verified evidence</option>
+              <option value="none">Ranking only</option>
+              <option value="llm">Local Qwen3 GraphRAG</option>
+            </select>
+          </div>
+          <div>
+            <label for="top-k">Top results</label>
+            <input id="top-k" type="number" min="1" max="20" value="5">
+          </div>
+        </div>
+        <button id="run" type="submit">Run experiment</button>
+        <p id="message" class="secondary" role="status"></p>
+      </form>
+      <div id="job-profile"></div>
+    </div>
+
+    <div class="card">
+      <h2>Held-out retrieval performance</h2>
+      <div class="secondary" id="benchmark-context"></div>
+      <h3>Precision@10</h3>
+      <div id="precision-bars"></div>
+      <h3>Median latency (lower is better)</h3>
+      <div id="latency-bars"></div>
+      <p class="secondary">
+        Warm cached retrieval benchmark. Excludes graph loading,
+        API overhead and LLM inference.
+      </p>
+    </div>
+  </div>
+
+  <div class="card section">
+    <h2>Ranked synthetic matches</h2>
+    <p class="secondary" id="result-info"></p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Rank</th><th>Resume ID</th><th>Ranking score</th>
+            <th>Required coverage</th><th>Preferred coverage</th>
+            <th>Qualification status</th>
+          </tr>
+        </thead>
+        <tbody id="results"></tbody>
+      </table>
+    </div>
+    <div class="details" id="details"></div>
+  </div>
+
+  <div class="footer">
+    MA-Rank V2 | Neo4j, LangGraph, FastAPI, NumPy, MLflow and optional Qwen3.
+    Not intended for real-world hiring decisions.
+  </div>
+</main>
+
+<script>
+const $ = id => document.getElementById(id);
+
+function node(tag, text, cls) {
+  const el = document.createElement(tag);
+  if (text !== undefined) el.textContent = text;
+  if (cls) el.className = cls;
+  return el;
+}
+
+const pct = value => (value * 100).toFixed(1) + "%";
+
+async function api(path, options) {
+  const response = await fetch(path, options);
+  const data = await response.json();
+
+  if (!response.ok) {
+    throw new Error(
+      typeof data.detail === "string"
+        ? data.detail : "Request failed."
+    );
+  }
+
+  return data;
+}
+
+function bar(container, label, value, width, baseline) {
+  const caption = node("div", undefined, "bar-label");
+  caption.append(node("span", label), node("strong", value));
+
+  const track = node("div", undefined, "track");
+  const fill = node("div", undefined, baseline ? "bar baseline" : "bar");
+  fill.style.width = Math.min(100, Math.max(0, width)) + "%";
+  track.append(fill);
+
+  $(container).append(caption, track);
+}
+
+async function loadOverview() {
+  try {
+    const health = await api("/health");
+
+    $("health").textContent = "System healthy";
+    $("system-info").textContent =
+      `Neo4j connected | ${health.embedding_dimensions}D graph vectors`;
+
+    $("resumes").textContent = health.cached_resumes.toLocaleString();
+    $("jobs").textContent = health.cached_jobs.toLocaleString();
+
+    const benchmark = await api("/api/v2/benchmark");
+    const baseline = benchmark.bm25;
+    const cached = benchmark.cached_ma_rank;
+
+    $("precision").textContent = pct(cached.precision_at_10);
+    $("reduction").textContent =
+      benchmark.median_latency_reduction_percent.toFixed(1) + "%";
+
+    $("test-scope").textContent =
+      `${benchmark.queries_evaluated} held-out synthetic jobs`;
+
+    $("benchmark-context").textContent =
+      `${benchmark.queries_evaluated} queries | ${benchmark.corpus_size.toLocaleString()} resumes`;
+
+    bar("precision-bars", "BM25",
+      pct(baseline.precision_at_10),
+      baseline.precision_at_10 * 100, true);
+
+    bar("precision-bars", "MA-Rank",
+      pct(cached.precision_at_10),
+      cached.precision_at_10 * 100, false);
+
+    const max = Math.max(
+      baseline.median_latency_ms,
+      cached.median_latency_ms
+    );
+
+    bar("latency-bars", "BM25",
+      baseline.median_latency_ms.toFixed(3) + " ms",
+      baseline.median_latency_ms / max * 100, true);
+
+    bar("latency-bars", "MA-Rank",
+      cached.median_latency_ms.toFixed(3) + " ms",
+      cached.median_latency_ms / max * 100, false);
+
+    const jobs = await api("/api/v2/jobs?limit=100");
+
+    jobs.jobs.forEach(job => {
+      const option = node("option");
+      option.value = job.job_id;
+      option.label = job.title;
+      $("job-list").append(option);
+    });
+
+  } catch (error) {
+    $("health").textContent = "Service unavailable";
+    $("message").textContent = error.message;
+  }
+}
+
+function renderProfile(job) {
+  const target = $("job-profile");
+  target.replaceChildren();
+
+  target.append(node("h3", job.title));
+
+  Object.entries(job.required).forEach(([skill, months]) => {
+    target.append(node("span", `${skill} | ${months} mo.`, "skill"));
+  });
+
+  const preferred = node("p",
+    "Preferred: " + job.preferred.join(", "), "secondary");
+
+  target.append(preferred);
+}
+
+function renderResults(data) {
+  const table = $("results");
+  const details = $("details");
+
+  table.replaceChildren();
+  details.replaceChildren();
+
+  const rows = data.ranking.top_results;
+
+  rows.forEach(item => {
+    const tr = node("tr");
+
+    [
+      item.rank,
+      item.resume_id,
+      pct(item.score),
+      pct(item.required_coverage),
+      pct(item.preferred_coverage),
+      item.all_requirements_met ? "Requirements met" : "Partial match"
+    ].forEach((value, index) => {
+      tr.append(node("td", String(value), index === 2 ? "score" : ""));
+    });
+
+    table.append(tr);
+  });
+
+  $("result-info").textContent =
+    `${rows.length} ranked matches | Request latency: ` +
+    `${data.request_latency_ms.toFixed(2)} ms`;
+
+  (data.explanations || []).forEach(explanation => {
+    const panel = node("details");
+
+    panel.append(node("summary",
+      `#${explanation.rank} ${explanation.resume_id} - ` +
+      `${explanation.citations.length} verified citations`));
+
+    panel.append(node("p", explanation.summary, "secondary"));
+
+    if (explanation.model_status) {
+      panel.append(node("p",
+        `Model status: ${explanation.model_status}`, "secondary"));
+    }
+
+    explanation.citations.forEach(citation => {
+      const block = node("div", undefined, "evidence");
+
+      block.append(
+        node("code", citation.evidence_id),
+        node("p", citation.source_text)
+      );
+
+      panel.append(block);
+    });
+
+    explanation.limitations.forEach(item => {
+      panel.append(node("p", item, "secondary"));
+    });
+
+    details.append(panel);
+  });
+}
+
+async function runExperiment(event) {
+  if (event) event.preventDefault();
+
+  $("run").disabled = true;
+  $("message").className = "secondary";
+  $("message").textContent = "Running retrieval experiment...";
+
+  try {
+    const job_id = $("job").value.trim().toUpperCase();
+    const mode = $("mode").value;
+    const explanation = $("explanation").value;
+
+    const profile = await api(`/api/v2/jobs/${encodeURIComponent(job_id)}`);
+    renderProfile(profile);
+
+    const data = await api("/api/v2/rank", {
+      method: "POST",
+      headers: {"Content-Type":"application/json"},
+      body: JSON.stringify({
+        job_id,
+        mode,
+        explanation,
+        top_k: Number($("top-k").value)
+      })
+    });
+
+    renderResults(data);
+
+    $("message").textContent = "Experiment completed.";
+
+  } catch (error) {
+    $("message").textContent = error.message;
+    $("message").className = "error";
+
+  } finally {
+    $("run").disabled = false;
+  }
+}
+
+$("explanation").addEventListener("change", () => {
+  const llm = $("explanation").value === "llm";
+  $("top-k").max = llm ? 3 : 20;
+
+  if (llm) {
+    $("top-k").value = Math.min(Number($("top-k").value), 3);
+  }
+});
+
+$("rank-form").addEventListener("submit", runExperiment);
+
+loadOverview().then(() => runExperiment());
+</script>
+</body>
+</html>

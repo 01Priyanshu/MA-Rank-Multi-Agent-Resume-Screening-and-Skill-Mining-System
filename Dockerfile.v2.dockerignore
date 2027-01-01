@@ -1,0 +1,9 @@
+**
+!Dockerfile.v2
+!requirements-api.txt
+!ma_rank_v2/
+!ma_rank_v2/**
+!reports/
+!reports/v2_cached_test.json
+**/__pycache__
+**/*.pyc

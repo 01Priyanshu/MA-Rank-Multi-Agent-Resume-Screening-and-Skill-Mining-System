@@ -110,7 +110,7 @@ def call_ollama(candidate, model):
     }
 
     request = Request(
-        "http://127.0.0.1:11434/api/chat",
+        os.getenv("MA_RANK_OLLAMA_URL", "http://127.0.0.1:11434/api/chat"),
         data=json.dumps(payload).encode("utf-8"),
         headers={"Content-Type": "application/json"},
         method="POST",

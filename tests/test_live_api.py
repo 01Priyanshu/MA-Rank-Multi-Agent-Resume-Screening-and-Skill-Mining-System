@@ -266,3 +266,11 @@ def test_llm_api_fallback(client, monkeypatch):
     assert explanation["model_status"] == "fallback"
     assert explanation["generation_mode"] == "deterministic_grounded"
     assert explanation["model_claims_verified"] == 0
+
+
+def test_dashboard_endpoint(client):
+    response = client.get("/dashboard")
+
+    assert response.status_code == 200
+    assert "MA-Rank" in response.text
+    assert "Run experiment" in response.text

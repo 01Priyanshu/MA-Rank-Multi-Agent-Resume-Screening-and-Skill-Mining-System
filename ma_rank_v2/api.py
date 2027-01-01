@@ -8,6 +8,7 @@ from time import perf_counter
 from typing import Literal
 
 from fastapi import FastAPI, HTTPException, Query, Request
+from fastapi.responses import FileResponse
 from neo4j import GraphDatabase
 from pydantic import BaseModel, ConfigDict, Field
 
@@ -285,3 +286,10 @@ def benchmark():
         for key, value in report.items()
         if key not in ("bm25_queries", "cached_queries")
     }
+
+
+@app.get("/dashboard", include_in_schema=False)
+def dashboard():
+    return FileResponse(
+        Path(__file__).parent / "static" / "index.html"
+    )
