@@ -1,0 +1,162 @@
+{
+  "candidate_pool_size": 100,
+  "index": {
+    "dimensions": 32,
+    "name": "resume_embedding_v2",
+    "population_percent": 100.0,
+    "similarity_function": "cosine",
+    "state": "ONLINE"
+  },
+  "indexed_resume_vectors": 12000,
+  "mean_ann_recall": 0.8099999999999999,
+  "median_ann_latency_ms": 10.319,
+  "queries_evaluated": 5,
+  "results": [
+    {
+      "ann_recall_at_k": 0.59,
+      "job_id": "JOB-000001",
+      "query_latency_ms": 10.319,
+      "requested_candidates": 100,
+      "returned_candidates": 100,
+      "top_5": [
+        {
+          "resume_id": "RES-002673",
+          "vector_score": 0.9390357732772827
+        },
+        {
+          "resume_id": "RES-003086",
+          "vector_score": 0.9350696206092834
+        },
+        {
+          "resume_id": "RES-005870",
+          "vector_score": 0.9345903396606445
+        },
+        {
+          "resume_id": "RES-002481",
+          "vector_score": 0.9312053322792053
+        },
+        {
+          "resume_id": "RES-010349",
+          "vector_score": 0.930584192276001
+        }
+      ]
+    },
+    {
+      "ann_recall_at_k": 0.89,
+      "job_id": "JOB-001000",
+      "query_latency_ms": 12.276,
+      "requested_candidates": 100,
+      "returned_candidates": 100,
+      "top_5": [
+        {
+          "resume_id": "RES-005582",
+          "vector_score": 0.9610528945922852
+        },
+        {
+          "resume_id": "RES-002172",
+          "vector_score": 0.9576755166053772
+        },
+        {
+          "resume_id": "RES-001013",
+          "vector_score": 0.9534672498703003
+        },
+        {
+          "resume_id": "RES-001766",
+          "vector_score": 0.9531094431877136
+        },
+        {
+          "resume_id": "RES-002111",
+          "vector_score": 0.9394182562828064
+        }
+      ]
+    },
+    {
+      "ann_recall_at_k": 0.8,
+      "job_id": "JOB-003000",
+      "query_latency_ms": 10.845,
+      "requested_candidates": 100,
+      "returned_candidates": 100,
+      "top_5": [
+        {
+          "resume_id": "RES-002242",
+          "vector_score": 0.9499455690383911
+        },
+        {
+          "resume_id": "RES-009283",
+          "vector_score": 0.9485394358634949
+        },
+        {
+          "resume_id": "RES-008927",
+          "vector_score": 0.9481738209724426
+        },
+        {
+          "resume_id": "RES-008914",
+          "vector_score": 0.9479666352272034
+        },
+        {
+          "resume_id": "RES-003466",
+          "vector_score": 0.9461112022399902
+        }
+      ]
+    },
+    {
+      "ann_recall_at_k": 0.88,
+      "job_id": "JOB-005000",
+      "query_latency_ms": 9.312,
+      "requested_candidates": 100,
+      "returned_candidates": 100,
+      "top_5": [
+        {
+          "resume_id": "RES-010141",
+          "vector_score": 0.9749962091445923
+        },
+        {
+          "resume_id": "RES-003388",
+          "vector_score": 0.9741218090057373
+        },
+        {
+          "resume_id": "RES-005180",
+          "vector_score": 0.9712905883789062
+        },
+        {
+          "resume_id": "RES-009708",
+          "vector_score": 0.9648403525352478
+        },
+        {
+          "resume_id": "RES-003026",
+          "vector_score": 0.9645640850067139
+        }
+      ]
+    },
+    {
+      "ann_recall_at_k": 0.89,
+      "job_id": "JOB-006000",
+      "query_latency_ms": 9.084,
+      "requested_candidates": 100,
+      "returned_candidates": 100,
+      "top_5": [
+        {
+          "resume_id": "RES-003217",
+          "vector_score": 0.9843499064445496
+        },
+        {
+          "resume_id": "RES-007117",
+          "vector_score": 0.9798325896263123
+        },
+        {
+          "resume_id": "RES-007209",
+          "vector_score": 0.9760679602622986
+        },
+        {
+          "resume_id": "RES-007362",
+          "vector_score": 0.9700955748558044
+        },
+        {
+          "resume_id": "RES-007790",
+          "vector_score": 0.9619356393814087
+        }
+      ]
+    }
+  ],
+  "synthetic": true
+}

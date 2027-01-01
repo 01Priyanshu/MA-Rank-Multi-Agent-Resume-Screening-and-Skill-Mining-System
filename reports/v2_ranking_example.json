@@ -1,0 +1,475 @@
+{
+  "candidate_overlap": 59,
+  "elapsed_ms": 455.132,
+  "graph_candidates": 100,
+  "job": {
+    "job_id": "JOB-000001",
+    "preferred": [
+      "ETL",
+      "Snowflake"
+    ],
+    "required": {
+      "Apache Kafka": 12,
+      "Data Warehousing": 12,
+      "Python": 24,
+      "SQL": 18
+    },
+    "title": "Data Engineering"
+  },
+  "qualified_candidates": 58,
+  "synthetic": true,
+  "top_results": [
+    {
+      "all_requirements_met": true,
+      "experience_attainment": 1.0,
+      "matched_requirements": [
+        {
+          "actual_months": 56,
+          "evidence_id": "RES-007005-E04",
+          "required_months": 24,
+          "skill": "Python"
+        },
+        {
+          "actual_months": 58,
+          "evidence_id": "RES-007005-E01",
+          "required_months": 12,
+          "skill": "Data Warehousing"
+        },
+        {
+          "actual_months": 25,
+          "evidence_id": "RES-007005-E06",
+          "required_months": 18,
+          "skill": "SQL"
+        },
+        {
+          "actual_months": 39,
+          "evidence_id": "RES-007005-E02",
+          "required_months": 12,
+          "skill": "Apache Kafka"
+        }
+      ],
+      "missing_requirements": [],
+      "preferred_coverage": 1.0,
+      "preferred_matches": [
+        "ETL",
+        "Snowflake"
+      ],
+      "rank": 1,
+      "required_coverage": 1.0,
+      "resume_id": "RES-007005",
+      "retrieval_sources": [
+        "vector",
+        "graph"
+      ],
+      "score": 0.99358345,
+      "vector_similarity": 0.9358345151359347
+    },
+    {
+      "all_requirements_met": true,
+      "experience_attainment": 1.0,
+      "matched_requirements": [
+        {
+          "actual_months": 25,
+          "evidence_id": "RES-007685-E03",
+          "required_months": 24,
+          "skill": "Python"
+        },
+        {
+          "actual_months": 60,
+          "evidence_id": "RES-007685-E02",
+          "required_months": 12,
+          "skill": "Data Warehousing"
+        },
+        {
+          "actual_months": 18,
+          "evidence_id": "RES-007685-E09",
+          "required_months": 18,
+          "skill": "SQL"
+        },
+        {
+          "actual_months": 51,
+          "evidence_id": "RES-007685-E01",
+          "required_months": 12,
+          "skill": "Apache Kafka"
+        }
+      ],
+      "missing_requirements": [],
+      "preferred_coverage": 1.0,
+      "preferred_matches": [
+        "ETL",
+        "Snowflake"
+      ],
+      "rank": 2,
+      "required_coverage": 1.0,
+      "resume_id": "RES-007685",
+      "retrieval_sources": [
+        "vector",
+        "graph"
+      ],
+      "score": 0.99343091,
+      "vector_similarity": 0.9343091316424027
+    },
+    {
+      "all_requirements_met": true,
+      "experience_attainment": 1.0,
+      "matched_requirements": [
+        {
+          "actual_months": 25,
+          "evidence_id": "RES-005870-E08",
+          "required_months": 24,
+          "skill": "Python"
+        },
+        {
+          "actual_months": 20,
+          "evidence_id": "RES-005870-E07",
+          "required_months": 12,
+          "skill": "Data Warehousing"
+        },
+        {
+          "actual_months": 47,
+          "evidence_id": "RES-005870-E02",
+          "required_months": 18,
+          "skill": "SQL"
+        },
+        {
+          "actual_months": 24,
+          "evidence_id": "RES-005870-E04",
+          "required_months": 12,
+          "skill": "Apache Kafka"
+        }
+      ],
+      "missing_requirements": [],
+      "preferred_coverage": 1.0,
+      "preferred_matches": [
+        "ETL",
+        "Snowflake"
+      ],
+      "rank": 3,
+      "required_coverage": 1.0,
+      "resume_id": "RES-005870",
+      "retrieval_sources": [
+        "vector",
+        "graph"
+      ],
+      "score": 0.99342198,
+      "vector_similarity": 0.9342197647458372
+    },
+    {
+      "all_requirements_met": true,
+      "experience_attainment": 1.0,
+      "matched_requirements": [
+        {
+          "actual_months": 49,
+          "evidence_id": "RES-011704-E03",
+          "required_months": 24,
+          "skill": "Python"
+        },
+        {
+          "actual_months": 24,
+          "evidence_id": "RES-011704-E05",
+          "required_months": 12,
+          "skill": "Data Warehousing"
+        },
+        {
+          "actual_months": 23,
+          "evidence_id": "RES-011704-E06",
+          "required_months": 18,
+          "skill": "SQL"
+        },
+        {
+          "actual_months": 29,
+          "evidence_id": "RES-011704-E04",
+          "required_months": 12,
+          "skill": "Apache Kafka"
+        }
+      ],
+      "missing_requirements": [],
+      "preferred_coverage": 1.0,
+      "preferred_matches": [
+        "ETL",
+        "Snowflake"
+      ],
+      "rank": 4,
+      "required_coverage": 1.0,
+      "resume_id": "RES-011704",
+      "retrieval_sources": [
+        "vector",
+        "graph"
+      ],
+      "score": 0.99298077,
+      "vector_similarity": 0.929807669015071
+    },
+    {
+      "all_requirements_met": true,
+      "experience_attainment": 1.0,
+      "matched_requirements": [
+        {
+          "actual_months": 33,
+          "evidence_id": "RES-009053-E08",
+          "required_months": 24,
+          "skill": "Python"
+        },
+        {
+          "actual_months": 22,
+          "evidence_id": "RES-009053-E03",
+          "required_months": 12,
+          "skill": "Data Warehousing"
+        },
+        {
+          "actual_months": 22,
+          "evidence_id": "RES-009053-E05",
+          "required_months": 18,
+          "skill": "SQL"
+        },
+        {
+          "actual_months": 17,
+          "evidence_id": "RES-009053-E09",
+          "required_months": 12,
+          "skill": "Apache Kafka"
+        }
+      ],
+      "missing_requirements": [],
+      "preferred_coverage": 1.0,
+      "preferred_matches": [
+        "ETL",
+        "Snowflake"
+      ],
+      "rank": 5,
+      "required_coverage": 1.0,
+      "resume_id": "RES-009053",
+      "retrieval_sources": [
+        "vector",
+        "graph"
+      ],
+      "score": 0.99190577,
+      "vector_similarity": 0.9190577197605541
+    },
+    {
+      "all_requirements_met": true,
+      "experience_attainment": 1.0,
+      "matched_requirements": [
+        {
+          "actual_months": 31,
+          "evidence_id": "RES-004447-E02",
+          "required_months": 24,
+          "skill": "Python"
+        },
+        {
+          "actual_months": 59,
+          "evidence_id": "RES-004447-E03",
+          "required_months": 12,
+          "skill": "Data Warehousing"
+        },
+        {
+          "actual_months": 54,
+          "evidence_id": "RES-004447-E01",
+          "required_months": 18,
+          "skill": "SQL"
+        },
+        {
+          "actual_months": 50,
+          "evidence_id": "RES-004447-E07",
+          "required_months": 12,
+          "skill": "Apache Kafka"
+        }
+      ],
+      "missing_requirements": [],
+      "preferred_coverage": 1.0,
+      "preferred_matches": [
+        "ETL",
+        "Snowflake"
+      ],
+      "rank": 6,
+      "required_coverage": 1.0,
+      "resume_id": "RES-004447",
+      "retrieval_sources": [
+        "vector",
+        "graph"
+      ],
+      "score": 0.99160997,
+      "vector_similarity": 0.9160997016925579
+    },
+    {
+      "all_requirements_met": true,
+      "experience_attainment": 1.0,
+      "matched_requirements": [
+        {
+          "actual_months": 48,
+          "evidence_id": "RES-007110-E08",
+          "required_months": 24,
+          "skill": "Python"
+        },
+        {
+          "actual_months": 31,
+          "evidence_id": "RES-007110-E01",
+          "required_months": 12,
+          "skill": "Data Warehousing"
+        },
+        {
+          "actual_months": 21,
+          "evidence_id": "RES-007110-E02",
+          "required_months": 18,
+          "skill": "SQL"
+        },
+        {
+          "actual_months": 33,
+          "evidence_id": "RES-007110-E06",
+          "required_months": 12,
+          "skill": "Apache Kafka"
+        }
+      ],
+      "missing_requirements": [],
+      "preferred_coverage": 1.0,
+      "preferred_matches": [
+        "ETL",
+        "Snowflake"
+      ],
+      "rank": 7,
+      "required_coverage": 1.0,
+      "resume_id": "RES-007110",
+      "retrieval_sources": [
+        "vector",
+        "graph"
+      ],
+      "score": 0.9911866,
+      "vector_similarity": 0.9118659598001178
+    },
+    {
+      "all_requirements_met": true,
+      "experience_attainment": 1.0,
+      "matched_requirements": [
+        {
+          "actual_months": 29,
+          "evidence_id": "RES-006590-E01",
+          "required_months": 24,
+          "skill": "Python"
+        },
+        {
+          "actual_months": 42,
+          "evidence_id": "RES-006590-E04",
+          "required_months": 12,
+          "skill": "Data Warehousing"
+        },
+        {
+          "actual_months": 33,
+          "evidence_id": "RES-006590-E08",
+          "required_months": 18,
+          "skill": "SQL"
+        },
+        {
+          "actual_months": 17,
+          "evidence_id": "RES-006590-E02",
+          "required_months": 12,
+          "skill": "Apache Kafka"
+        }
+      ],
+      "missing_requirements": [],
+      "preferred_coverage": 1.0,
+      "preferred_matches": [
+        "ETL",
+        "Snowflake"
+      ],
+      "rank": 8,
+      "required_coverage": 1.0,
+      "resume_id": "RES-006590",
+      "retrieval_sources": [
+        "vector",
+        "graph"
+      ],
+      "score": 0.99084724,
+      "vector_similarity": 0.9084724024340917
+    },
+    {
+      "all_requirements_met": true,
+      "experience_attainment": 1.0,
+      "matched_requirements": [
+        {
+          "actual_months": 58,
+          "evidence_id": "RES-010352-E03",
+          "required_months": 24,
+          "skill": "Python"
+        },
+        {
+          "actual_months": 18,
+          "evidence_id": "RES-010352-E09",
+          "required_months": 12,
+          "skill": "Data Warehousing"
+        },
+        {
+          "actual_months": 24,
+          "evidence_id": "RES-010352-E05",
+          "required_months": 18,
+          "skill": "SQL"
+        },
+        {
+          "actual_months": 55,
+          "evidence_id": "RES-010352-E04",
+          "required_months": 12,
+          "skill": "Apache Kafka"
+        }
+      ],
+      "missing_requirements": [],
+      "preferred_coverage": 1.0,
+      "preferred_matches": [
+        "ETL",
+        "Snowflake"
+      ],
+      "rank": 9,
+      "required_coverage": 1.0,
+      "resume_id": "RES-010352",
+      "retrieval_sources": [
+        "vector",
+        "graph"
+      ],
+      "score": 0.99083967,
+      "vector_similarity": 0.9083967213971095
+    },
+    {
+      "all_requirements_met": true,
+      "experience_attainment": 1.0,
+      "matched_requirements": [
+        {
+          "actual_months": 44,
+          "evidence_id": "RES-001732-E01",
+          "required_months": 24,
+          "skill": "Python"
+        },
+        {
+          "actual_months": 50,
+          "evidence_id": "RES-001732-E03",
+          "required_months": 12,
+          "skill": "Data Warehousing"
+        },
+        {
+          "actual_months": 21,
+          "evidence_id": "RES-001732-E04",
+          "required_months": 18,
+          "skill": "SQL"
+        },
+        {
+          "actual_months": 38,
+          "evidence_id": "RES-001732-E07",
+          "required_months": 12,
+          "skill": "Apache Kafka"
+        }
+      ],
+      "missing_requirements": [],
+      "preferred_coverage": 1.0,
+      "preferred_matches": [
+        "ETL",
+        "Snowflake"
+      ],
+      "rank": 10,
+      "required_coverage": 1.0,
+      "resume_id": "RES-001732",
+      "retrieval_sources": [
+        "vector",
+        "graph"
+      ],
+      "score": 0.99028838,
+      "vector_similarity": 0.9028837521451163
+    }
+  ],
+  "unique_candidates": 341,
+  "vector_candidates": 300
+}

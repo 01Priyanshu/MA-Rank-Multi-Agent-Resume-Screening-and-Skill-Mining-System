@@ -1,0 +1,109 @@
+{
+  "algorithm": "Random-walk diffusion + PPMI + SVD",
+  "co_occurrence_edges": 1770,
+  "elapsed_seconds": 4.928,
+  "embedding_dimensions": 32,
+  "finite_skill_embeddings": true,
+  "job_vectors": 6000,
+  "nearest_skills": {
+    "Neo4j": [
+      {
+        "similarity": 0.700978,
+        "skill": "Knowledge Graphs"
+      },
+      {
+        "similarity": 0.669268,
+        "skill": "SQL"
+      },
+      {
+        "similarity": 0.501681,
+        "skill": "Vector Search"
+      },
+      {
+        "similarity": 0.498445,
+        "skill": "RAG"
+      },
+      {
+        "similarity": 0.45339,
+        "skill": "Transformers"
+      }
+    ],
+    "Power BI": [
+      {
+        "similarity": 0.998045,
+        "skill": "Excel"
+      },
+      {
+        "similarity": 0.994525,
+        "skill": "Tableau"
+      },
+      {
+        "similarity": 0.244419,
+        "skill": "DAX"
+      },
+      {
+        "similarity": 0.129236,
+        "skill": "FastAPI"
+      },
+      {
+        "similarity": 0.058892,
+        "skill": "Kubernetes"
+      }
+    ],
+    "Python": [
+      {
+        "similarity": 0.559652,
+        "skill": "Machine Learning"
+      },
+      {
+        "similarity": 0.232775,
+        "skill": "Docker"
+      },
+      {
+        "similarity": 0.231892,
+        "skill": "Feature Engineering"
+      },
+      {
+        "similarity": 0.170054,
+        "skill": "FastAPI"
+      },
+      {
+        "similarity": 0.155936,
+        "skill": "Data Warehousing"
+      }
+    ],
+    "SQL": [
+      {
+        "similarity": 0.669268,
+        "skill": "Neo4j"
+      },
+      {
+        "similarity": 0.242594,
+        "skill": "Transformers"
+      },
+      {
+        "similarity": 0.184907,
+        "skill": "Model Evaluation"
+      },
+      {
+        "similarity": 0.127858,
+        "skill": "Data Warehousing"
+      },
+      {
+        "similarity": 0.115302,
+        "skill": "NumPy"
+      }
+    ]
+  },
+  "neo4j_stored_vectors": {
+    "Job": 6000,
+    "Resume": 12000,
+    "Skill": 60
+  },
+  "normalized_skill_embeddings": true,
+  "random_walk_steps": 3,
+  "resume_vectors": 12000,
+  "resume_vectors_skipped": 0,
+  "skill_nodes": 60,
+  "synthetic": true
+}
